@@ -1,50 +1,472 @@
-<p>&nbsp;</p>
-<p>Online Tools | Home</p>
-<header>
-<div class="wrap">
-<div class="topbar">
-<div class="brand">
-<div class="logo">SA</div>
-<div>
-<h1>Online Tools</h1>
-<p>Simple web tools published with GitHub Pages</p>
-</div>
-</div>
-</div>
-<div class="hero">
-<div>
-<h2>Welcome to your GitHub homepage</h2>
-<p>This page can act as the front door to your online calculators, forms, and school operations tools. Add, remove, or rename any of the links below as your toolset grows.</p>
-<div class="hero-actions"><a class="btn btn-primary" href="payment_plan_calculator (2).html">Open Fee Payment Calculator</a> <a class="btn btn-secondary" href="https://github.com/smpandrews-sac/Online-Tools" target="_blank" rel="noopener">View Repository</a></div>
-</div>
-<aside class="hero-card">
-<h3>Quick setup notes</h3>
-<ul>
-<li>This file must be named <strong>index.html</strong>.</li>
-<li>Place it in the <strong>root</strong> of your repository.</li>
-<li>Rename your calculator file to something simple, such as <strong>payment_plan_calculator.html</strong>.</li>
-<li>GitHub Pages will then load this page automatically.</li>
-</ul>
-</aside>
-</div>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>St Aloysius College Adelaide | Online Tools</title>
+
+  <style>
+    :root {
+      --navy: #17365d;
+      --navy-dark: #102845;
+      --blue: #315f8d;
+      --light-blue: #eef4f8;
+      --gold: #c7a45b;
+      --background: #f5f7f9;
+      --white: #ffffff;
+      --text: #25313c;
+      --muted: #687684;
+      --border: #dce3e8;
+      --shadow: 0 8px 24px rgba(27, 48, 71, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* HEADER */
+
+    .header {
+      background: linear-gradient(
+        135deg,
+        var(--navy-dark),
+        var(--navy)
+      );
+      color: white;
+      padding: 34px 24px 46px;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: var(--gold);
+      color: var(--navy-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 1px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .brand-subtitle {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-top: 3px;
+    }
+
+    .hero {
+      max-width: 760px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 38px;
+      line-height: 1.15;
+      font-weight: 650;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 17px;
+      color: rgba(255,255,255,0.82);
+    }
+
+    /* MAIN */
+
+    .main {
+      max-width: 1100px;
+      margin: -18px auto 0;
+      padding: 0 24px 50px;
+    }
+
+    .section-heading {
+      margin: 48px 0 22px;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 6px;
+      font-size: 23px;
+      color: var(--navy);
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* TOOL GRID */
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .tool {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-height: 235px;
+      transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+    }
+
+    .tool:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(27, 48, 71, 0.13);
+    }
+
+    .tool-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: var(--light-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+
+    .tool h3 {
+      margin: 0 0 9px;
+      color: var(--navy);
+      font-size: 19px;
+    }
+
+    .tool p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 14.5px;
+      flex-grow: 1;
+    }
+
+    .button {
+      display: inline-block;
+      align-self: flex-start;
+      text-decoration: none;
+      background: var(--navy);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+
+    .button:hover {
+      background: var(--navy-dark);
+    }
+
+    /* CATEGORY LABEL */
+
+    .category {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    /* INFO PANEL */
+
+    .info-panel {
+      margin-top: 35px;
+      padding: 20px 24px;
+      background: #edf2f5;
+      border-radius: 10px;
+      color: #54616d;
+      font-size: 13.5px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: white;
+      padding: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: #7a8791;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 720px) {
+
+      .header {
+        padding: 26px 18px 38px;
+      }
+
+      .brand {
+        margin-bottom: 28px;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .main {
+        padding: 0 18px 40px;
+      }
+
+      .tool-grid {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+<header class="header">
+
+  <div class="header-inner">
+
+    <div class="brand">
+
+      <div class="logo">
+        SAC
+      </div>
+
+      <div>
+        <div class="brand-name">
+          St Aloysius College Adelaide
+        </div>
+
+        <div class="brand-subtitle">
+          Business Office
+        </div>
+      </div>
+
+    </div>
+
+
+    <div class="hero">
+
+      <h1>
+        Online Tools
+      </h1>
+
+      <p>
+        Practical tools and resources supporting families
+        and the College Business Office.
+      </p>
+
+    </div>
+
+  </div>
+
 </header>
-<div class="wrap">
-<h2 class="section-title">Available tools</h2>
-<p class="section-subtitle">Start with one tool now and add more over time.</p>
-<div class="grid">
-<section class="card"><span class="eyebrow">Featured</span>
-<h3>Fee Payment Plan Calculator</h3>
-<p>Help families estimate weekly, fortnightly, or monthly fee payment options.</p>
-<a class="tool-link" href="payment_plan_calculator (2).html">Launch calculator &rarr;</a></section>
-<section class="card"><span class="eyebrow">Coming soon</span>
-<h3>WHS / Risk Tool</h3>
-<p>Add a future link here for incident reporting, risk assessments, or maintenance forms.</p>
-<a class="tool-link" href="#">Add link later &rarr;</a></section>
-<section class="card"><span class="eyebrow">Coming soon</span>
-<h3>Reminder Builder</h3>
-<p>Use this card for fee information, enrolment forms, policy links, or other calculators.</p>
-<a class="tool-link" href="accounts_receivable_reminder_builder.html" target="_blank">Launch reminder builder &rarr;</a></section>
-</div>
-<div class="small-note"><strong>Edit these links:</strong> if your calculator file has a different filename, update the link in this page. For best results, avoid spaces and brackets in file names.</div>
-<footer>Built for GitHub Pages &bull; Update this page anytime by editing <strong>index.html</strong></footer></div>
+
+
+<main class="main">
+
+  <div class="section-heading">
+
+    <h2>
+      Available Tools
+    </h2>
+
+    <p>
+      Select a tool below to get started.
+    </p>
+
+  </div>
+
+
+  <div class="tool-grid">
+
+
+    <!-- PAYMENT OPTIONS -->
+
+    <section class="tool">
+
+      <div class="tool-icon">
+        $
+      </div>
+
+      <span class="category">
+        Family Fees
+      </span>
+
+      <h3>
+        Fee Payment Plan
+      </h3>
+
+      <p>
+        Review payment options and calculate a suitable
+        payment arrangement for College fees.
+      </p>
+
+      <a
+        class="button"
+        href="st_aloysius_fee_payment_plan_with_payment_options.html">
+        Open Tool
+      </a>
+
+    </section>
+
+
+    <!-- PAYMENT CALCULATOR -->
+
+    <section class="tool">
+
+      <div class="tool-icon">
+        ≡
+      </div>
+
+      <span class="category">
+        Fee Calculator
+      </span>
+
+      <h3>
+        Payment Plan Calculator
+      </h3>
+
+      <p>
+        Calculate weekly, fortnightly or other regular
+        payment amounts against an outstanding fee balance.
+      </p>
+
+      <a
+        class="button"
+        href="payment_plan_calculator (2).html">
+        Open Calculator
+      </a>
+
+    </section>
+
+
+    <!-- FINANCIAL ASSISTANCE -->
+
+    <section class="tool">
+
+      <div class="tool-icon">
+        ♥
+      </div>
+
+      <span class="category">
+        Family Support
+      </span>
+
+      <h3>
+        Family Financial Assistance
+      </h3>
+
+      <p>
+        Prepare financial and household information for
+        consideration when requesting fee assistance from
+        the College.
+      </p>
+
+      <a
+        class="button"
+        href="family_financial_assistance_application_final.html">
+        Open Application
+      </a>
+
+    </section>
+
+
+    <!-- RECEIVABLE REMINDER -->
+
+    <section class="tool">
+
+      <div class="tool-icon">
+        ✉
+      </div>
+
+      <span class="category">
+        Business Office
+      </span>
+
+      <h3>
+        Accounts Receivable Reminder Builder
+      </h3>
+
+      <p>
+        Prepare clear and consistent family communications
+        regarding outstanding accounts, payment arrangements
+        and follow-up.
+      </p>
+
+      <a
+        class="button"
+        href="accounts_receivable_reminder_builder (2).html">
+        Open Reminder Builder
+      </a>
+
+    </section>
+
+
+  </div>
+
+
+  <div class="info-panel">
+
+    <strong>St Aloysius College Adelaide</strong><br>
+    These tools are provided to assist with fee administration,
+    payment planning and family financial assistance processes.
+
+  </div>
+
+</main>
+
+
+<footer>
+
+  St Aloysius College Adelaide · Online Business Office Tools
+
+</footer>
+
+
+</body>
+</html>
